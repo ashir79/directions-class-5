@@ -1,0 +1,1215 @@
+/* CSS Design System for Directions Learning Website */
+
+:root {
+  /* HSL Color Palette - Visually Comfortable Slate & Colorblind-Friendly Accents */
+  /* We use soft, dark backgrounds with high-contrast but non-blinding text and indicators (WCAG AAA compliant) */
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #121829;
+  --bg-card: rgba(22, 30, 49, 0.85);
+  --border-color: rgba(255, 255, 255, 0.15);
+  
+  --text-main: #f8fafc;        /* Soft White */
+  --text-muted: #cbd5e1;       /* Light Grey */
+  
+  /* Colorblind-Friendly Accent Colors */
+  --accent-dir: #f59e0b;       /* Comfortable Warm Amber (Visible to Red-Green and Blue-Yellow colorblindness) */
+  --accent-dir-rgb: 245, 158, 11;
+  --accent-subdir: #38bdf8;    /* Comfortable Soft Sky Blue (High contrast against dark slate) */
+  --accent-subdir-rgb: 56, 189, 248;
+  
+  --active-accent: var(--accent-dir);
+  --active-accent-rgb: var(--accent-dir-rgb);
+  
+  --kbd-bg: #334155;
+  --focus-ring: #818cf8;       /* Warm Indigo focus ring */
+  
+  /* Typography */
+  --font-en: 'Outfit', sans-serif;
+  --font-ml: 'Gayathri', 'Manjari', sans-serif;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-en);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  overflow-x: hidden;
+}
+
+/* Malayalam font styling override for elements containing Malayalam text */
+body, button, select, input, option {
+  font-family: var(--font-en), var(--font-ml), system-ui, -apple-system, sans-serif;
+}
+
+/* Accessibility skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  background: var(--accent-dir);
+  color: #000;
+  font-weight: bold;
+  padding: 10px 20px;
+  z-index: 10000;
+  border-radius: 4px;
+  transition: top 0.2s ease;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 20px;
+}
+
+/* Screen reader only utility class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles - CRITICAL FOR VISUAL IMPAIRMENT & ACCESSIBILITY */
+*:focus-visible {
+  outline: 4px solid var(--focus-ring);
+  outline-offset: 4px;
+  box-shadow: 0 0 15px var(--focus-ring);
+}
+
+/* Header Styles */
+.app-header {
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border-color);
+  padding: 1.5rem 1rem;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.logo-area h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+.logo-area .badge {
+  display: inline-block;
+  background: rgba(129, 140, 248, 0.25);
+  color: #c7d2fe;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(129, 140, 248, 0.4);
+}
+
+.logo-area .subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* Accessibility Control Panel */
+.accessibility-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.control-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--text-main);
+}
+
+.control-btn.active {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+/* Main Layout Grid */
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 992px) {
+  .grid-container {
+    grid-template-columns: 380px 1fr;
+  }
+}
+
+/* Card layout */
+.card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: border-color var(--transition-normal), background-color var(--transition-normal);
+}
+
+/* Side Panel Cards */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Categories Tabs Styles */
+.tabs-card {
+  padding: 1rem;
+  border-radius: 16px;
+}
+
+.tabs-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.tab-button {
+  background: rgba(255, 255, 255, 0.02);
+  border: 2px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 0.8rem 0.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all var(--transition-normal);
+}
+
+.tab-button .ml-text {
+  font-family: var(--font-ml);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.tab-button .en-text {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.tab-button.active {
+  background: var(--active-accent);
+  color: #000000;
+  border-color: var(--active-accent);
+  font-weight: 800;
+}
+
+/* SECONDARY DIRECTION SELECTOR BUTTONS */
+.direction-select-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 2px solid var(--border-color);
+  padding-top: 1.25rem;
+}
+
+.panel-heading {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.dir-buttons-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.dir-select-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2.5px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.8rem 0.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: all var(--transition-normal);
+}
+
+.dir-select-btn .btn-ml {
+  font-family: var(--font-ml);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.dir-select-btn .btn-en {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dir-select-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--text-main);
+}
+
+/* Selected button states */
+body:not(.mode-subdir) .dir-select-btn.selected {
+  background: var(--accent-dir);
+  color: #000000;
+  border-color: var(--accent-dir);
+  box-shadow: 0 4px 15px rgba(var(--accent-dir-rgb), 0.25);
+  font-weight: 800;
+}
+
+body.mode-subdir .dir-select-btn.selected {
+  background: var(--accent-subdir);
+  color: #000000;
+  border-color: var(--accent-subdir);
+  box-shadow: 0 4px 15px rgba(var(--accent-subdir-rgb), 0.25);
+  font-weight: 800;
+}
+
+/* Layout Button Group */
+.shape-card h3 {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.button-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.toggle-button {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 0.75rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: all var(--transition-fast);
+}
+
+.toggle-button.active {
+  background: rgba(129, 140, 248, 0.15);
+  border-color: #818cf8;
+  color: #c7d2fe;
+}
+
+/* Feedback/Selected Direction Card (Right Panel) */
+.feedback-card {
+  border-left: 6px solid var(--active-accent);
+  transition: border-left-color var(--transition-normal);
+  padding: 1.25rem 1.5rem;
+}
+
+.direction-details {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.huge-display {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.arrow-indicator {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--active-accent);
+  transition: transform var(--transition-normal), color var(--transition-normal);
+  line-height: 1;
+}
+
+.huge-display h2 {
+  font-family: var(--font-ml);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--text-main);
+  font-weight: bold;
+}
+
+.huge-display h3 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1;
+  margin-left: 0.5rem;
+}
+
+.romanized-text {
+  font-size: 0.95rem;
+  color: var(--active-accent);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-left: auto;
+  padding: 0.25rem 0.6rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.btn-primary {
+  background: var(--active-accent);
+  color: #000000;
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(var(--active-accent-rgb), 0.2);
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+/* Settings Card Styles */
+.settings-card h3 {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.form-group select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-group select:focus {
+  background: var(--bg-secondary);
+}
+
+.form-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--focus-ring);
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+/* Display Panel / Interactive Board */
+.display-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.board-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 400px;
+}
+
+.board-instruction-banner {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 2px solid var(--border-color);
+  width: calc(100% + 3rem);
+  margin-top: -1.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.board-instruction-banner p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.compass-wrapper {
+  width: 100%;
+  max-width: 360px;
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout-container {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout-container.active {
+  display: flex;
+}
+
+/* SVG CIRCLE COMPASS STYLE (ADDED THICKER LINES & BORDERS) */
+#svg-compass {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+}
+
+/* Outer rings */
+.compass-outer {
+  fill: none;
+  stroke: var(--text-main);
+  stroke-width: 5; /* Thicker outer border */
+}
+
+.compass-inner {
+  fill: rgba(18, 24, 41, 0.6);
+  stroke: var(--border-color);
+  stroke-width: 3;
+}
+
+.compass-ticks line {
+  stroke: var(--text-main);
+  stroke-width: 3; /* Thicker tick lines */
+  opacity: 0.7;
+}
+
+/* Interactive SVG Wedges */
+.compass-sector {
+  fill: rgba(255, 255, 255, 0.01);
+  stroke: var(--border-color);
+  stroke-width: 3; /* Thicker wedge borders */
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+/* Thicker text labels with dark outline border for high readability */
+.compass-sector text {
+  fill: #ffffff;
+  font-family: var(--font-en), var(--font-ml);
+  font-weight: 800; /* Extra bold text labels */
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+  opacity: 0.9;
+  
+  /* Outline Border on text to make it extremely clear */
+  paint-order: stroke fill;
+  stroke: #0a0e1a; /* Matches primary dark background */
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  
+  transition: all var(--transition-normal);
+}
+
+.compass-sector .label-large {
+  font-size: 15px;
+}
+
+.compass-sector .label-medium {
+  font-size: 11.5px;
+}
+
+/* Hover effects */
+.compass-sector:hover {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: var(--text-main);
+}
+
+.compass-sector:hover text {
+  opacity: 1;
+}
+
+/* Active Highlight Wedge styles based on mode */
+body:not(.mode-subdir) .compass-sector.active-in-dir {
+  opacity: 1;
+}
+
+body:not(.mode-subdir) .compass-sector.active-in-subdir {
+  opacity: 0.15;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+body.mode-subdir .compass-sector.active-in-subdir {
+  opacity: 1;
+}
+
+body.mode-subdir .compass-sector.active-in-dir {
+  opacity: 0.15;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* Selected sector styles */
+.compass-sector.selected {
+  fill: rgba(var(--active-accent-rgb), 0.15) !important;
+  stroke: var(--active-accent) !important;
+  stroke-width: 5px !important; /* Extremely thick active border */
+  filter: drop-shadow(0 0 10px rgba(var(--active-accent-rgb), 0.35));
+}
+
+.compass-sector.selected text {
+  fill: var(--active-accent) !important;
+  opacity: 1 !important;
+  font-weight: 900 !important;
+  font-size: 1.05em;
+  stroke: #000000 !important; /* Black text outline when selected */
+  stroke-width: 4px !important;
+}
+
+/* Compass Needle decoration */
+.compass-center-base {
+  fill: var(--bg-secondary);
+  stroke: var(--text-main);
+  stroke-width: 3;
+}
+
+.compass-needle-north {
+  fill: var(--accent-dir);
+  stroke: #000000;
+  stroke-width: 1.5;
+  transition: transform var(--transition-normal);
+}
+
+.compass-needle-south {
+  fill: var(--text-muted);
+  stroke: #000000;
+  stroke-width: 1.5;
+  transition: transform var(--transition-normal);
+}
+
+.compass-center-cap {
+  fill: #fff;
+}
+
+/* SQUARE GRID LAYOUT STYLES (ADDED THICKER CELLS & BORDERS) */
+.square-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 320px;
+}
+
+.grid-cell {
+  background: rgba(255, 255, 255, 0.02);
+  border: 3.5px solid var(--border-color); /* Thicker grid borders */
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-normal);
+  user-select: none;
+}
+
+.grid-cell .cell-abbrev {
+  font-size: 1.4rem;
+  font-weight: 900; /* Thicker text */
+  color: var(--text-main);
+  margin-bottom: 0.1rem;
+}
+
+.grid-cell .cell-title-ml {
+  font-family: var(--font-ml);
+  font-size: 0.9rem;
+  font-weight: 800; /* Thicker Malayalam text */
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.grid-cell .cell-title-en {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Grid layout hover states */
+.grid-cell:hover:not(.disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-main);
+}
+
+.grid-cell.disabled {
+  opacity: 0.15;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.center-cell {
+  background: rgba(129, 140, 248, 0.05);
+  border-color: rgba(129, 140, 248, 0.3);
+  cursor: pointer;
+}
+
+.center-cell .cell-abbrev {
+  font-size: 1.6rem;
+}
+
+.center-cell .cell-title-ml, .center-cell .cell-title-en {
+  color: #c7d2fe;
+}
+
+.center-cell:hover {
+  background: rgba(129, 140, 248, 0.1) !important;
+  border-color: #818cf8 !important;
+}
+
+/* Selected Cell Highlights */
+.grid-cell.selected {
+  background: rgba(var(--active-accent-rgb), 0.15) !important;
+  border-color: var(--active-accent) !important;
+  border-width: 4px !important; /* Thicker border on select */
+  box-shadow: 0 0 15px rgba(var(--active-accent-rgb), 0.3);
+  transform: scale(1.02);
+}
+
+.grid-cell.selected .cell-abbrev {
+  color: var(--active-accent) !important;
+}
+
+.grid-cell.selected .cell-title-ml {
+  color: #ffffff !important;
+}
+
+.grid-cell.selected .cell-title-en {
+  color: var(--active-accent) !important;
+  font-weight: 800;
+}
+
+/* ==========================================
+   QUICK JUMP BOX STYLING (ON LEFT PANEL)
+   ========================================== */
+.quick-jump-card {
+  padding: 1rem;
+}
+
+.quick-jump-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quick-jump-area label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.quick-jump-area .instruction-span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+#input-quick-jump {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2.5px solid var(--border-color);
+  color: #ffffff;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all var(--transition-fast);
+}
+
+#input-quick-jump:focus {
+  border-color: var(--focus-ring);
+  background: rgba(0, 0, 0, 0.55);
+  outline: none;
+}
+
+.btn-submit-jump {
+  background: var(--active-accent);
+  color: #000000;
+  border: none;
+  padding: 0 1.3rem;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-submit-jump:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+
+/* Help & Classroom Activity Guide Section */
+.instructions-section {
+  width: 100%;
+}
+
+.instructions-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.4) 100%);
+}
+
+.instructions-card h2 {
+  font-family: var(--font-ml);
+  font-size: 1.8rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  color: #fff;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .guide-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.guide-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.guide-block h3 {
+  font-size: 1.15rem;
+  color: #a5b4fc;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.guide-block p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.guide-block ul {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.guide-block li {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.guide-block li strong {
+  color: var(--text-main);
+}
+
+/* Keyboard Tag Styles */
+kbd {
+  background-color: var(--kbd-bg);
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 1px 1px rgba(0,0,0,0.2), 0 2px 0 0 rgba(255,255,255,0.05) inset;
+  color: #fff;
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+
+/* Footer Section */
+.app-footer {
+  background: #04060c;
+  border-top: 2px solid var(--border-color);
+  padding: 1.5rem 1rem;
+  margin-top: auto;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.shortcuts-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.shortcuts-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+
+/* ==========================================
+   HIGH CONTRAST THEME (YELLOW/WHITE ON CHARCOAL)
+   Refined for low-visibility eye strain and colorblindness comfort
+   ========================================== */
+
+body.high-contrast {
+  --bg-primary: #000000;
+  --bg-secondary: #000000;
+  --bg-card: #000000;
+  --border-color: #ffffff;
+  
+  --text-main: #ffffff;
+  --text-muted: #ffff33; /* Softer, highly visible comfortable yellow */
+  
+  --accent-dir: #ffff33;
+  --accent-dir-rgb: 255, 255, 51;
+  --accent-subdir: #ffff33;
+  --accent-subdir-rgb: 255, 255, 51;
+  
+  --active-accent: #ffff33;
+  --active-accent-rgb: 255, 255, 51;
+  
+  --kbd-bg: #1e1e1e;
+  --focus-ring: #ffffff;
+}
+
+body.high-contrast .card {
+  border: 4px solid #ffffff; /* Thicker high contrast borders */
+  border-radius: 0;
+  background: #000000;
+  box-shadow: none;
+}
+
+body.high-contrast .app-header {
+  background: #000000;
+  border-bottom: 4px solid #ffffff;
+}
+
+body.high-contrast .tab-button {
+  border: 3px solid #ffffff;
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+}
+
+body.high-contrast .tab-button.active {
+  background: #ffff33;
+  color: #000000;
+  font-weight: bold;
+  border-color: #ffff33;
+}
+
+body.high-contrast .toggle-button {
+  border: 3px solid #ffffff;
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+}
+
+body.high-contrast .toggle-button.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+body.high-contrast .btn-primary {
+  background: #ffff33;
+  color: #000000;
+  border: 4px solid #ffff33;
+  border-radius: 0;
+  font-weight: 900;
+}
+
+body.high-contrast .btn-primary:focus-visible {
+  outline: 4px solid #ffffff;
+}
+
+body.high-contrast .control-btn {
+  border: 3px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 0;
+}
+
+body.high-contrast .control-btn.active {
+  background: #ffff33;
+  color: #000000;
+  border-color: #ffff33;
+}
+
+/* High Contrast SVG Compass Adjustments */
+body.high-contrast .compass-outer {
+  stroke: #ffffff;
+  stroke-width: 6;
+}
+
+body.high-contrast .compass-inner {
+  fill: #000000;
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+
+body.high-contrast .compass-ticks line {
+  stroke: #ffffff;
+  stroke-width: 4;
+  opacity: 1;
+}
+
+body.high-contrast .compass-sector {
+  fill: #000000;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+}
+
+body.high-contrast .compass-sector text {
+  fill: #ffffff;
+  opacity: 1;
+  stroke: #000000 !important; /* Thick black background behind letters to avoid blending */
+  stroke-width: 6px !important;
+}
+
+body.high-contrast .compass-sector:hover {
+  fill: #1e1e1e;
+}
+
+body.high-contrast .compass-sector.selected {
+  fill: #ffff33 !important;
+  stroke: #ffffff !important;
+  stroke-width: 6px !important;
+}
+
+body.high-contrast .compass-sector.selected text {
+  fill: #000000 !important;
+  stroke: #ffffff !important; /* White stroke around selected black letter */
+  stroke-width: 4px !important;
+}
+
+body.high-contrast .compass-center-base {
+  fill: #000000;
+  stroke: #ffffff;
+  stroke-width: 4;
+}
+
+body.high-contrast .compass-needle-north {
+  fill: #ffff33;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+body.high-contrast .compass-needle-south {
+  fill: #ffffff;
+  stroke: #000000;
+  stroke-width: 2;
+}
+
+/* High Contrast Square Grid Adjustments */
+body.high-contrast .grid-cell {
+  background: #000000;
+  border: 4px solid #ffffff;
+  border-radius: 0;
+}
+
+body.high-contrast .grid-cell .cell-abbrev {
+  color: #ffffff;
+}
+
+body.high-contrast .grid-cell .cell-title-ml {
+  color: #ffff33;
+}
+
+body.high-contrast .grid-cell .cell-title-en {
+  color: #ffffff;
+}
+
+body.high-contrast .grid-cell.selected {
+  background: #ffff33 !important;
+  border: 5px solid #ffffff !important;
+}
+
+body.high-contrast .grid-cell.selected .cell-abbrev,
+body.high-contrast .grid-cell.selected .cell-title-ml,
+body.high-contrast .grid-cell.selected .cell-title-en {
+  color: #000000 !important;
+}
+
+body.high-contrast .grid-cell.disabled {
+  opacity: 0.12;
+  border-color: #444444;
+}
+
+body.high-contrast kbd {
+  background: #ffffff;
+  color: #000000;
+  border-color: #000000;
+}
+
+/* High Contrast Left Panel Direction buttons */
+body.high-contrast .dir-select-btn {
+  background: #000000;
+  border: 4.5px solid #ffffff;
+  color: #ffffff;
+  border-radius: 0;
+  font-weight: 900;
+}
+
+body.high-contrast .dir-select-btn:hover {
+  background: #1e1e1e;
+}
+
+body.high-contrast .dir-select-btn.selected {
+  background: #ffff33 !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+  font-weight: 900;
+}
+
+body.high-contrast #input-quick-jump {
+  background: #000000;
+  border: 4px solid #ffffff;
+  color: #ffff33;
+  border-radius: 0;
+}
+
+body.high-contrast #input-quick-jump:focus {
+  border-color: #ffff33;
+}
+
+body.high-contrast .btn-submit-jump {
+  background: #ffff33;
+  color: #000000;
+  border: 4px solid #ffff33;
+  border-radius: 0;
+  font-weight: 900;
+}
+
+body.high-contrast .direction-select-panel {
+  border-top: 4px solid #ffffff;
+}

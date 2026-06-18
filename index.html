@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>വരയ്ക്കാം വായിക്കാം: ദിക്കുകളും ഉപദിക്കുകളും | Directions & Sub-directions Learning tool</title>
+  <meta name="description" content="അഞ്ചാം ക്ലാസിലെ സാമൂഹ്യശാസ്ത്രം പാഠപുസ്തകത്തിലെ 'വരയ്ക്കാം വായിക്കാം' എന്ന പാഠഭാഗത്തെ അടിസ്ഥാനമാക്കിയുള്ള ദിക്കുകളും ഉപദിക്കുകളും പഠിക്കുന്നതിനുള്ള വെബ്സൈറ്റ്. കാഴ്ചപരിമിതിയുള്ള അധ്യാപകർക്കും വിദ്യാർത്ഥികൾക്കുമായി ശബ്ദസഹായത്തോടെ രൂപകൽപ്പന ചെയ്തത്.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@400;700&family=Outfit:wght@300;400;600;800&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Skip to main content link for screen readers -->
+  <a href="#main-content" class="skip-link">പ്രധാന ഭാഗത്തേക്ക് പോവുക (Skip to Main Content)</a>
+
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="badge" aria-hidden="true">ക്ലാസ്സ് 5 - സാമൂഹ്യശാസ്ത്രം</span>
+        <h1>വരയ്ക്കാം വായിക്കാം</h1>
+        <p class="subtitle">ദിക്കുകളും ഉപദിക്കുകളും പഠിക്കാം | Learn Directions & Sub-Directions</p>
+      </div>
+
+      <!-- Quick Accessibility Panel -->
+      <div class="accessibility-panel" role="region" aria-label="Accessibility Settings">
+        <button id="btn-contrast" class="control-btn" aria-pressed="false" title="ഉയർന്ന കോൺട്രാസ്റ്റ് തിരുത്തുക (Toggle High Contrast)">
+          <span class="icon" aria-hidden="true">👁️‍🗨️</span> 
+          <span class="text">ഉയർന്ന കോൺട്രാസ്റ്റ് (High Contrast)</span>
+        </button>
+        
+        <button id="btn-readaloud-toggle" class="control-btn active" aria-pressed="true" title="ഓട്ടോമാറ്റിക് ശബ്ദസഹായം തിരുത്തുക (Toggle Auto Read Aloud)">
+          <span class="icon" aria-hidden="true">🔊</span> 
+          <span class="text">ഓട്ടോ ശബ്ദം: ഓൺ (Auto Sound: ON)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <div class="grid-container">
+      
+      <!-- ==================== LEFT PANEL: CONTROLS & NAVIGATION ==================== -->
+      <section class="side-panel" aria-label="നിയന്ത്രണ പാനൽ (Control Panel)">
+        
+        <!-- Tabs & Direction Buttons Card -->
+        <div class="card tabs-card">
+          <!-- Main Category Tabs -->
+          <div class="tabs-list" role="tablist" aria-label="പഠന വിഭാഗങ്ങൾ (Learning Categories)">
+            <button id="tab-directions" class="tab-button active" role="tab" aria-selected="true" aria-controls="group-dirs" tabindex="0">
+              <span class="ml-text">ദിക്കുകൾ</span>
+              <span class="en-text">Directions</span>
+            </button>
+            <button id="tab-subdirections" class="tab-button" role="tab" aria-selected="false" aria-controls="group-subdirs" tabindex="-1">
+              <span class="ml-text">ഉപദിക്കുകൾ</span>
+              <span class="en-text">Sub-Directions</span>
+            </button>
+          </div>
+
+          <!-- Direction Selection Buttons (Placed just below the main tabs) -->
+          <div class="direction-select-panel" role="group" aria-label="ദിശകൾ തിരഞ്ഞെടുക്കുക (Select Direction)">
+            <h3 class="panel-heading">ദിശ തിരഞ്ഞെടുക്കുക (Select Direction):</h3>
+            
+            <!-- Main Directions Group (Shown when Directions tab is active) -->
+            <div class="dir-buttons-list" id="group-dirs">
+              <button class="dir-select-btn" data-dir="N" tabindex="0">
+                <span class="btn-ml">വടക്ക്</span>
+                <span class="btn-en">North (N)</span>
+              </button>
+              <button class="dir-select-btn" data-dir="E" tabindex="0">
+                <span class="btn-ml">കിഴക്ക്</span>
+                <span class="btn-en">East (E)</span>
+              </button>
+              <button class="dir-select-btn" data-dir="S" tabindex="0">
+                <span class="btn-ml">തെക്ക്</span>
+                <span class="btn-en">South (S)</span>
+              </button>
+              <button class="dir-select-btn" data-dir="W" tabindex="0">
+                <span class="btn-ml">പടിഞ്ഞാറ്</span>
+                <span class="btn-en">West (W)</span>
+              </button>
+            </div>
+
+            <!-- Sub-directions Group (Shown when Sub-directions tab is active) -->
+            <div class="dir-buttons-list" id="group-subdirs" style="display: none;">
+              <button class="dir-select-btn" data-dir="NE" tabindex="0">
+                <span class="btn-ml">വടക്ക്-കിഴക്ക്</span>
+                <span class="btn-en">North East (NE)</span>
+              </button>
+              <button class="dir-select-btn" data-dir="SE" tabindex="0">
+                <span class="btn-ml">തെക്ക്-കിഴക്ക്</span>
+                <span class="btn-en">South East (SE)</span>
+              </button>
+              <button class="dir-select-btn" data-dir="SW" tabindex="0">
+                <span class="btn-ml">തെക്ക്-പടിഞ്ഞാറ്</span>
+                <span class="btn-en">South West (SW)</span>
+              </button>
+              <button class="dir-select-btn" data-dir="NW" tabindex="0">
+                <span class="btn-ml">വടക്ക്-പടിഞ്ഞാറ്</span>
+                <span class="btn-en">North West (NW)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Keyboard Search Input (Jump Box) -->
+        <div class="card quick-jump-card">
+          <div class="quick-jump-area">
+            <label for="input-quick-jump">
+              <strong>ദിശ ടൈപ്പ് ചെയ്യുക (Type & Enter):</strong>
+              <span class="instruction-span">അക്ഷരങ്ങൾ ടൈപ്പ് ചെയ്ത് Enter അമർത്തുക. (ഉദാ: n, sw, ne, s)</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="text" id="input-quick-jump" placeholder="ഉദാ: n, nw, se..." autocomplete="off">
+              <button id="btn-quick-jump-submit" class="btn-submit-jump">Jump</button>
+            </div>
+            <p id="quick-jump-announcement" class="sr-only" aria-live="assertive"></p>
+          </div>
+        </div>
+
+        <!-- Layout Shapes Selector -->
+        <div class="card shape-card">
+          <h3>പ്രദർശന രീതി (Display Layout)</h3>
+          <div class="button-group" role="radiogroup" aria-label="ആകൃതി തിരഞ്ഞെടുക്കുക (Select Shape)">
+            <button id="btn-shape-circle" class="toggle-button active" role="radio" aria-checked="true" tabindex="0">
+              <span class="icon">⭕</span> സർക്കിൾ (Circle)
+            </button>
+            <button id="btn-shape-square" class="toggle-button" role="radio" aria-checked="false" tabindex="-1">
+              <span class="icon">⬛</span> സ്ക്വയർ (Square)
+            </button>
+          </div>
+        </div>
+
+        <!-- Speech Settings -->
+        <div class="card settings-card">
+          <h3>ശബ്ദ ക്രമീകരണങ്ങൾ (Voice Settings)</h3>
+          
+          <div class="form-group">
+            <label for="select-speech-lang">സംസാര ഭാഷ (Speech Language):</label>
+            <select id="select-speech-lang">
+              <option value="both" selected>രണ്ടും കൂടി (Malayalam & English)</option>
+              <option value="ml">മലയാളം മാത്രം (Malayalam Only)</option>
+              <option value="en">English Only</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="range-speech-rate" id="label-speech-rate">ശബ്ദ വേഗത (Speech Speed): <span id="rate-val">1.0</span>x</label>
+            <input type="range" id="range-speech-rate" min="0.5" max="2.0" step="0.1" value="1.0" aria-labelledby="label-speech-rate">
+          </div>
+
+          <div class="form-group">
+            <label for="select-voice">ശബ്ദ തരം (Voice Model):</label>
+            <select id="select-voice">
+              <option value="auto">ലഭ്യമായ മികച്ച ശബ്ദം (Auto Select)</option>
+            </select>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== RIGHT PANEL: VISUAL DISPLAY & OUTPUT ==================== -->
+      <section class="display-panel" aria-label="ദിശാ ബോർഡ് പ്രദർശനം (Direction Board Display)">
+        
+        <!-- Speak/Feedback Display Card (Now at Right Panel) -->
+        <div class="card feedback-card" id="direction-info" aria-live="polite">
+          <div class="direction-details">
+            <span class="direction-badge" id="info-category">ദിക്കുകൾ (Directions)</span>
+            
+            <div class="huge-display">
+              <div class="arrow-indicator" id="info-arrow" style="transform: rotate(0deg);">↑</div>
+              <h2 id="info-title-ml">വടക്ക്</h2>
+              <h3 id="info-title-en">North</h3>
+              <p class="romanized-text" id="info-romanized">Vadakku</p>
+            </div>
+            
+            <div class="audio-controls">
+              <button id="btn-speak-again" class="btn-primary" title="ഈ ദിക്കിന്റെ പേര് കേൾക്കുക (Listen again)">
+                <span class="icon" aria-hidden="true">🔊</span> പേര് കേൾക്കുക (Speak Name)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compass Visual Board -->
+        <div class="card board-card">
+          <div class="board-instruction-banner">
+            <p id="board-instruction">വലതുവശത്തെ ഗ്രാഫിക്സിൽ ക്ലിക്ക് ചെയ്യുകയോ ഇടതുവശത്തെ നിയന്ത്രണങ്ങൾ ഉപയോഗിക്കുകയോ ചെയ്യുക.</p>
+          </div>
+
+          <!-- Compass display container -->
+          <div class="compass-wrapper" id="compass-wrapper">
+            
+            <!-- 1. CIRCLE SHAPE LAYOUT -->
+            <div id="layout-circle" class="layout-container active">
+              <svg id="svg-compass" viewBox="-200 -200 400 400" aria-label="സർക്കിൾ മാതൃകയിലുള്ള കോമ്പസ് (Circle Compass Layout)">
+                <!-- Compass Outer Ring -->
+                <circle cx="0" cy="0" r="180" class="compass-outer" />
+                <circle cx="0" cy="0" r="170" class="compass-inner" />
+                
+                <!-- Tick Marks -->
+                <g class="compass-ticks" aria-hidden="true">
+                  <line x1="0" y1="-170" x2="0" y2="-160" />
+                  <line x1="170" y1="0" x2="160" y2="0" />
+                  <line x1="0" y1="170" x2="0" y2="160" />
+                  <line x1="-170" y1="0" x2="-160" y2="0" />
+                  <line x1="120" y1="-120" x2="113" y2="-113" />
+                  <line x1="120" y1="120" x2="113" y2="113" />
+                  <line x1="-120" y1="120" x2="-113" y2="113" />
+                  <line x1="-120" y1="-120" x2="-113" y2="-113" />
+                </g>
+
+                <!-- Interactive Wedges/Sectors -->
+                <g id="sector-N" class="compass-sector active-in-dir" role="button" tabindex="0" aria-label="വടക്ക്, North">
+                  <path d="M 0 0 L -50 -130 A 139 139 0 0 1 50 -130 Z" />
+                  <text x="0" y="-140" class="label-large">വടക്ക് (N)</text>
+                </g>
+
+                <g id="sector-NE" class="compass-sector active-in-subdir" role="button" tabindex="-1" aria-label="വടക്ക് കിഴക്ക്, North East">
+                  <path d="M 0 0 L 50 -130 A 139 139 0 0 1 130 -50 Z" />
+                  <text x="95" y="-95" class="label-medium">വടക്ക്-കിഴക്ക് (NE)</text>
+                </g>
+
+                <g id="sector-E" class="compass-sector active-in-dir" role="button" tabindex="-1" aria-label="കിഴക്ക്, East">
+                  <path d="M 0 0 L 130 -50 A 139 139 0 0 1 130 50 Z" />
+                  <text x="145" y="5" class="label-large">കിഴക്ക് (E)</text>
+                </g>
+
+                <g id="sector-SE" class="compass-sector active-in-subdir" role="button" tabindex="-1" aria-label="തെക്ക് കിഴക്ക്, South East">
+                  <path d="M 0 0 L 130 50 A 139 139 0 0 1 50 130 Z" />
+                  <text x="95" y="105" class="label-medium">തെക്ക്-കിഴക്ക് (SE)</text>
+                </g>
+
+                <g id="sector-S" class="compass-sector active-in-dir" role="button" tabindex="-1" aria-label="തെക്ക്, South">
+                  <path d="M 0 0 L 50 130 A 139 139 0 0 1 -50 130 Z" />
+                  <text x="0" y="145" class="label-large">തെക്ക് (S)</text>
+                </g>
+
+                <g id="sector-SW" class="compass-sector active-in-subdir" role="button" tabindex="-1" aria-label="തെക്ക് പടിഞ്ഞാറ്, South West">
+                  <path d="M 0 0 L -50 130 A 139 139 0 0 1 -130 50 Z" />
+                  <text x="-105" y="105" class="label-medium">തെക്ക്-പടിഞ്ഞാറ് (SW)</text>
+                </g>
+
+                <g id="sector-W" class="compass-sector active-in-dir" role="button" tabindex="-1" aria-label="പടിഞ്ഞാറ്, West">
+                  <path d="M 0 0 L -130 50 A 139 139 0 0 1 -130 -50 Z" />
+                  <text x="-145" y="5" class="label-large">പടിഞ്ഞാറ് (W)</text>
+                </g>
+
+                <g id="sector-NW" class="compass-sector active-in-subdir" role="button" tabindex="-1" aria-label="വടക്ക് പടിഞ്ഞാറ്, North West">
+                  <path d="M 0 0 L -130 -50 A 139 139 0 0 1 -50 -130 Z" />
+                  <text x="-105" y="-95" class="label-medium">വടക്ക്-പടിഞ്ഞാറ് (NW)</text>
+                </g>
+
+                <!-- Compass Center Needle -->
+                <circle cx="0" cy="0" r="30" class="compass-center-base" />
+                <path d="M 0 -70 L 12 0 L 0 15 L -12 0 Z" class="compass-needle-north" id="needle-north" />
+                <path d="M 0 70 L 12 0 L 0 -15 L -12 0 Z" class="compass-needle-south" id="needle-south" />
+                <circle cx="0" cy="0" r="10" class="compass-center-cap" />
+              </svg>
+            </div>
+
+            <!-- 2. SQUARE SHAPE LAYOUT -->
+            <div id="layout-square" class="layout-container">
+              <div class="square-grid" role="grid" aria-label="ഗ്രിഡ് മാതൃകയിലുള്ള ദിശകൾ (Square Grid Directions Layout)">
+                <!-- Row 1 -->
+                <div class="grid-cell subdir-cell" id="cell-NW" role="button" tabindex="-1" aria-label="വടക്ക് പടിഞ്ഞാറ്, North West">
+                  <span class="cell-abbrev">NW</span>
+                  <span class="cell-title-ml">വടക്ക്-പടിഞ്ഞാറ്</span>
+                  <span class="cell-title-en">North West</span>
+                </div>
+                <div class="grid-cell dir-cell" id="cell-N" role="button" tabindex="0" aria-label="വടക്ക്, North">
+                  <span class="cell-abbrev">N</span>
+                  <span class="cell-title-ml">വടക്ക്</span>
+                  <span class="cell-title-en">North</span>
+                </div>
+                <div class="grid-cell subdir-cell" id="cell-NE" role="button" tabindex="-1" aria-label="വടക്ക് കിഴക്ക്, North East">
+                  <span class="cell-abbrev">NE</span>
+                  <span class="cell-title-ml">വടക്ക്-കിഴക്ക്</span>
+                  <span class="cell-title-en">North East</span>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="grid-cell dir-cell" id="cell-W" role="button" tabindex="-1" aria-label="പടിഞ്ഞാറ്, West">
+                  <span class="cell-abbrev">W</span>
+                  <span class="cell-title-ml">പടിഞ്ഞാറ്</span>
+                  <span class="cell-title-en">West</span>
+                </div>
+                <div class="grid-cell center-cell" id="cell-CENTER" role="button" tabindex="-1" aria-label="കേന്ദ്ര സ്ഥാനം (My Location)">
+                  <span class="cell-abbrev">🏠</span>
+                  <span class="cell-title-ml">കേന്ദ്രം</span>
+                  <span class="cell-title-en">Center</span>
+                </div>
+                <div class="grid-cell dir-cell" id="cell-E" role="button" tabindex="-1" aria-label="കിഴക്ക്, East">
+                  <span class="cell-abbrev">E</span>
+                  <span class="cell-title-ml">കിഴക്ക്</span>
+                  <span class="cell-title-en">East</span>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="grid-cell subdir-cell" id="cell-SW" role="button" tabindex="-1" aria-label="തെക്ക് പടിഞ്ഞാറ്, South West">
+                  <span class="cell-abbrev">SW</span>
+                  <span class="cell-title-ml">തെക്ക്-പടിഞ്ഞാറ്</span>
+                  <span class="cell-title-en">South West</span>
+                </div>
+                <div class="grid-cell dir-cell" id="cell-S" role="button" tabindex="-1" aria-label="തെക്ക്, South">
+                  <span class="cell-abbrev">S</span>
+                  <span class="cell-title-ml">തെക്ക്</span>
+                  <span class="cell-title-en">South</span>
+                </div>
+                <div class="grid-cell subdir-cell" id="cell-SE" role="button" tabindex="-1" aria-label="തെക്ക് കിഴക്ക്, South East">
+                  <span class="cell-abbrev">SE</span>
+                  <span class="cell-title-ml">തെക്ക്-കിഴക്ക്</span>
+                  <span class="cell-title-en">South East</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <p>5-ാം ക്ലാസ്സ് സാമൂഹ്യശാസ്ത്ര പഠന സഹായി | വികസിപ്പിച്ചത് എജ്യൂക്കേഷൻ ആക്സസിബിലിറ്റി പ്രോജക്ടിന് വേണ്ടി</p>
+      <div class="shortcuts-legend">
+        <span><strong>കീബോർഡ് ഷോർട്ട്കട്ടുകൾ:</strong></span>
+        <span><kbd>Alt + D</kbd> ദിക്കുകൾ ടാബ്</span>
+        <span><kbd>Alt + U</kbd> ഉപദിക്കുകൾ ടാബ്</span>
+        <span><kbd>Alt + C</kbd> സർക്കിൾ മാതൃക</span>
+        <span><kbd>Alt + S</kbd> സ്ക്വയർ മാതൃക</span>
+        <span><kbd>Alt + H</kbd> ഉയർന്ന കോൺട്രാസ്റ്റ്</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
